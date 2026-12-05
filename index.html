@@ -4,21 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>빵굽는 URL 오븐</title>
-<script type="application/json" id="claude-artifacts-manifest">{"permissions":["overlay","menu-bar"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 장난스럽고 따뜻한 부엌 소품
-   IDEA: 책상 위에 올려두는 레트로 미니 오븐
-   PICTURE: 오븐 본체가 곧 화면 — 유리창 안 두 칸에서 이미지가 구워짐
-   COLOUR and TYPE: 체리 레드 에나멜, 버터색 타일, 오븐 불빛 주황 / Jua + Gowun Dodum + 디지털 숫자
-   LAYOUT: 340px 위젯 한 장, 위는 오븐, 아래는 식힘망 */
-:root{color-scheme:light dark;--bg:light-dark(#f7e3a1,#1e1611);--tile:light-dark(#ecd07c,#2a1f18);--ink:light-dark(#2b1711,#f6e8d6);--card:light-dark(#fff8ea,#2b211b);--wire:light-dark(#d9cbb5,#46382e);--enamel:#cf3b2c;--enamel-d:#9e2519;--glow:#ff8a1f;--crust:#b5652a}
+   IDEA: 바탕화면 구석에 올려두는 레트로 미니 오븐
+   PICTURE: 오븐 본체가 곧 화면 — 유리문 안 두 칸에서 이미지가 구워지고, 문이 열리며 빵이 나옴
+   COLOUR and TYPE: 체리 레드 에나멜, 크롬 문틀, 오븐 불빛 주황 / Jua + Gowun Dodum + 디지털 숫자
+   LAYOUT: 340px 위젯 한 장: 위 조작판, 가운데 유리문, 아래 서랍과 노브 */
+:root{color-scheme:light dark;--bg:light-dark(#f7e3a1,#1e1611);--tile:light-dark(#ecd07c,#2a1f18);--ink:light-dark(#2b1711,#f6e8d6);--card:light-dark(#fff8ea,#2b211b);--line:light-dark(#d9cbb5,#46382e);--enamel:#cf3b2c;--enamel-d:#9e2519;--glow:#ff8a1f;--crust:#b5652a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{min-height:100vh;background:var(--bg);background-image:linear-gradient(var(--tile) 2px,transparent 2px),linear-gradient(90deg,var(--tile) 2px,transparent 2px);background-size:46px 46px;color:var(--ink);font:15px/1.45 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+body{min-height:100vh;background:var(--bg);background-image:linear-gradient(var(--tile) 2px,transparent 2px),linear-gradient(90deg,var(--tile) 2px,transparent 2px);background-size:46px 46px;color:var(--ink);font:15px/1.45 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;user-select:none}
 body.w{background:transparent;min-height:0;overflow:hidden}
 button{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -28,135 +27,135 @@ button{font:inherit;color:inherit}
 <style>
 .wrap{min-height:100vh;display:grid;place-items:center;padding:28px 12px}
 body.w .wrap{min-height:0;padding:6px;place-items:start}
-body.app .wrap{padding-top:48px}
-.widget{width:min(340px,100%);display:grid;gap:12px}
-.oven{background:linear-gradient(160deg,#e5543f,var(--enamel) 40%,var(--enamel-d));border-radius:26px;padding:10px 12px 14px;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -4px 0 rgba(0,0,0,.18),0 16px 30px -12px rgba(60,10,0,.6)}
-.panel{display:flex;align-items:center;gap:8px;padding:2px 2px 10px;-webkit-app-region:drag;app-region:drag;cursor:default}
-.panel button{-webkit-app-region:no-drag;app-region:no-drag}
-.brand{font-family:Jua,sans-serif;color:#fff6e6;font-size:19px;flex:1;text-shadow:0 1px 0 rgba(0,0,0,.25);white-space:nowrap}
-.disp{font-family:"Share Tech Mono",monospace;background:#1a0f0b;color:#ff9a3c;padding:3px 8px;border-radius:7px;font-size:15px;letter-spacing:1px;box-shadow:inset 0 2px 4px rgba(0,0,0,.6);min-width:66px;text-align:center;text-shadow:0 0 6px rgba(255,140,40,.7)}
+.widget{width:min(340px,100%);display:grid;gap:10px}
+.oven{position:relative;background:linear-gradient(160deg,#e5543f,var(--enamel) 40%,var(--enamel-d));border-radius:26px;padding:8px 12px 12px;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -4px 0 rgba(0,0,0,.18),0 12px 22px -12px rgba(60,10,0,.7)}
+.panel{display:flex;align-items:center;gap:6px;padding:2px 0 8px;-webkit-app-region:drag;app-region:drag;cursor:grab}
+body.pinned .panel{-webkit-app-region:no-drag;app-region:no-drag;cursor:default}
+.panel button,.panel .disp{-webkit-app-region:no-drag;app-region:no-drag}
+.brand{font-family:Jua,sans-serif;color:#fff6e6;font-size:17px;flex:1;text-shadow:0 1px 0 rgba(0,0,0,.25);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.disp{font-family:"Share Tech Mono",monospace;background:#1a0f0b;color:#ff9a3c;padding:2px 7px;border-radius:7px;font-size:14px;letter-spacing:1px;box-shadow:inset 0 2px 4px rgba(0,0,0,.6);min-width:60px;text-align:center;text-shadow:0 0 6px rgba(255,140,40,.7)}
 .disp.idle{color:#6e3d27;text-shadow:none}
-.knobs{display:flex;gap:6px}
-.knob{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d9d2c6 60%,#a59c8f);box-shadow:0 2px 3px rgba(0,0,0,.35);position:relative;transition:transform .6s cubic-bezier(.3,1.5,.5,1)}
-.knob::after{content:"";position:absolute;left:50%;top:3px;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:var(--enamel-d)}
-.knob.on{transform:rotate(150deg)}
-.hb{width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.22);color:#fff;font:700 15px/1 sans-serif;cursor:pointer}
+.hb{width:26px;height:26px;flex:none;border-radius:50%;border:0;background:rgba(0,0,0,.2);color:#fff6e6;display:grid;place-items:center;cursor:pointer;padding:0}
+.hb svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hb:hover{background:rgba(0,0,0,.32)}
+.hb[aria-pressed=true]{background:#ffd59e;color:var(--enamel-d)}
 .hb:focus-visible{outline:2px solid #ffd59e;outline-offset:2px}
-.door{background:linear-gradient(#f4efe7,#cdc6bb);border-radius:16px;padding:8px 9px 9px}
-.handle{height:9px;margin:0 26px 8px;border-radius:6px;background:linear-gradient(#fff,#b6aea2);box-shadow:0 3px 4px rgba(0,0,0,.28)}
-.glass{position:relative;border-radius:10px;padding:9px 10px;background:radial-gradient(120% 90% at 50% 40%,#3a2219,#140b08);overflow:hidden;display:grid;gap:6px;box-shadow:inset 0 0 0 3px #2a1a14,inset 0 6px 14px rgba(0,0,0,.7)}
-.glass::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 50%,rgba(255,140,40,.55),rgba(255,90,20,.15) 60%,transparent 82%);opacity:0;transition:opacity .8s;pointer-events:none}
-.glass.on::before{opacity:1;animation:flick 1.6s ease-in-out infinite}
-.glass::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.08) 38%,transparent 46%);pointer-events:none;z-index:4}
+.front{position:relative;padding:22px 9px 9px}
+.cavity{position:relative;border-radius:8px;padding:8px 9px;background:radial-gradient(120% 90% at 50% 40%,#3a2219,#140b08);overflow:hidden;display:grid;gap:4px;box-shadow:inset 0 6px 14px rgba(0,0,0,.7)}
+.cavity::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 50%,rgba(255,140,40,.55),rgba(255,90,20,.15) 60%,transparent 82%);opacity:0;transition:opacity .8s;pointer-events:none}
+.cavity.on::before{opacity:1;animation:flick 1.6s ease-in-out infinite}
 @keyframes flick{50%{opacity:.75}}
 .el{height:5px;border-radius:3px;background:#4a3a33;transition:background .6s,box-shadow .6s;margin:0 6px;position:relative;z-index:1}
-.glass.on .el{background:#ff5b24;box-shadow:0 0 10px 2px rgba(255,90,30,.8)}
-.rack{position:relative;height:100px;border-radius:8px;cursor:pointer;display:grid;place-items:center;outline:none;z-index:1}
+.cavity.on .el{background:#ff5b24;box-shadow:0 0 10px 2px rgba(255,90,30,.8)}
+.door{position:absolute;inset:0;border-radius:14px;border:9px solid;border-top-width:22px;border-color:#efe9e0 #d2cabe #c3bbaf #d8d0c4;pointer-events:none;transform-origin:50% 100%;transition:transform .7s cubic-bezier(.5,0,.3,1.2);z-index:5}
+.door::before{content:"";position:absolute;inset:0;border-radius:6px;background:linear-gradient(115deg,transparent 28%,rgba(255,255,255,.13) 36%,transparent 44%,transparent 60%,rgba(255,255,255,.06) 64%,transparent 68%),rgba(40,18,8,.22);box-shadow:inset 0 0 0 2px rgba(0,0,0,.25)}
+.door::after{content:"";position:absolute;left:24px;right:24px;top:-17px;height:9px;border-radius:6px;background:linear-gradient(#fff,#b6aea2);box-shadow:0 3px 4px rgba(0,0,0,.28)}
+.oven.open .door{transform:perspective(3000px) scaleX(.92) rotateX(-101deg)}
+.rack{position:relative;height:100px;border-radius:8px;cursor:pointer;display:grid;place-items:center;outline:none;z-index:2}
 .rack::after{content:"";position:absolute;left:0;right:0;bottom:5px;height:6px;background:linear-gradient(#b8b0a6,#b8b0a6) top/100% 2px no-repeat,repeating-linear-gradient(90deg,#8f887f 0 2px,transparent 2px 12px);opacity:.75;pointer-events:none}
 .rack:focus-visible{box-shadow:0 0 0 2px #ffb36b}
-.slot{width:100%;display:grid;place-items:center}
-.rlabel{position:absolute;left:4px;top:2px;font-size:11px;color:#d0ac93;z-index:2}
+.rack[data-s=baked]{cursor:copy}
+.slot{width:100%;display:grid;place-items:center;position:relative;z-index:1}
+.rlabel{position:absolute;left:3px;top:1px;font-size:11px;color:#d0ac93;z-index:2}
 .empty{width:84%;height:72px;border:2px dashed rgba(255,214,170,.45);border-radius:46% 46% 16% 16%/60% 60% 16% 16%;display:grid;place-items:center;text-align:center;color:#f3d6bb;font-size:12.5px;line-height:1.35;word-break:keep-all;transition:.2s;padding:6px 10px 0;margin-bottom:8px}
 .rack:hover .empty,.rack:focus-visible .empty,.rack.over .empty{border-color:#ffb36b;background:rgba(255,160,80,.14);color:#fff}
-.dough{width:122px;height:76px;position:relative;border-radius:48% 48% 18% 18%/62% 62% 16% 16%;overflow:hidden;transform-origin:50% 100%;margin-bottom:9px}
-.dough img{width:100%;height:100%;object-fit:cover;display:block}
-.dough::after{content:"";position:absolute;inset:0;border-radius:inherit}
-.dough.raw{transform:scale(.8,.6)}
-.dough.raw img{filter:saturate(.1) sepia(.4) brightness(1.45) blur(2.5px)}
-.dough.raw::after{box-shadow:inset 0 0 0 6px #f3e3c4,inset 0 0 24px 8px rgba(255,248,230,.8)}
-.dough.bake{transform:none;transition:transform var(--t) cubic-bezier(.25,.9,.3,1.12)}
-.dough.bake img{filter:saturate(1.08) contrast(1.04);transition:filter var(--t) ease-in}
-.dough.bake::after{box-shadow:inset 0 0 0 6px var(--crust),inset 0 -12px 20px rgba(90,35,0,.5);transition:box-shadow var(--t) ease-in}
-.dough.out{transform:translateX(60px) scale(.6) rotate(8deg);opacity:0;transition:transform .45s ease-in,opacity .45s ease-in}
+.rack.over{box-shadow:0 0 0 2px #ffb36b}
+.bun{width:124px;height:78px;position:relative;border-radius:50% 50% 22% 22%/72% 72% 20% 20%;background:radial-gradient(120% 90% at 50% 25%,#fdf4e1,#eedab3 70%,#dcc095);box-shadow:inset 0 -6px 10px rgba(150,110,60,.25),0 8px 9px -5px rgba(0,0,0,.6);transform-origin:50% 100%;margin-bottom:9px}
+.bun::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(95% 75% at 42% 20%,#f9d083 0%,#e8a24c 32%,#c4772f 64%,#8e4a1a 100%);box-shadow:inset 0 -11px 14px rgba(80,30,0,.45),inset 0 4px 6px rgba(255,232,175,.6)}
+.bun::after{content:"";position:absolute;left:18%;top:12%;width:30%;height:22%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,250,230,.55),transparent);z-index:2}
+.bun i{position:absolute;top:22%;width:11px;height:36px;border-radius:50%;background:linear-gradient(#fbe8bd,#e7c07c);box-shadow:inset 0 3px 3px rgba(120,60,10,.45);transform:rotate(28deg);z-index:1}
+.bun i:nth-child(1){left:27%}.bun i:nth-child(2){left:45%;top:18%}.bun i:nth-child(3){left:63%}
+.bun.raw{transform:scale(.8,.62)}
+.bun.raw::before{opacity:0}.bun.raw::after{opacity:0}
+.bun.raw i{opacity:0;transform:rotate(28deg) scaleY(.3)}
+.bun.bake{transform:none;transition:transform var(--t) cubic-bezier(.25,.9,.3,1.12)}
+.bun.bake::before,.bun.bake::after{opacity:1;transition:opacity var(--t) ease-in}
+.bun.bake i{opacity:1;transform:rotate(28deg);transition:opacity var(--t) ease-in,transform var(--t) ease-out}
+.thumb{position:absolute;left:3px;top:18px;width:26px;height:26px;border-radius:7px;object-fit:cover;border:2px solid rgba(255,226,196,.55);z-index:3;pointer-events:none;background:#000}
 .bar{position:absolute;left:16%;right:16%;bottom:0;height:3px;border-radius:2px;background:rgba(255,255,255,.12);z-index:2}
 .bar i{display:block;height:100%;width:0;background:#ffae5c;border-radius:inherit;box-shadow:0 0 6px #ff9a3c}
-.dingtxt{position:absolute;right:16px;top:8px;font-family:Jua,sans-serif;font-size:20px;color:#ffe08a;z-index:3;animation:dingpop .9s ease-out forwards;text-shadow:0 0 8px rgba(255,180,60,.9)}
+.bread{position:relative;margin-bottom:0;transform-origin:50% 100%;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.oven.open .bread{transform:translateY(7px) scale(1.12)}
+.bread.arrive{animation:comeout 1s cubic-bezier(.3,1.2,.4,1) both}
+@keyframes comeout{0%{transform:scale(.92)}35%{transform:translateY(-6px) scale(1.02)}65%{transform:translateY(12px) scale(1.24)}100%{transform:translateY(7px) scale(1.12)}}
+.rack[data-s=baked]:hover .bun{transform:translateY(-3px) rotate(-2deg);transition:transform .2s}
+.bread.squish .bun{animation:squish .35s}
+@keyframes squish{40%{transform:scale(1.08,.86)}}
+.steam{position:absolute;left:0;right:0;top:-24px;height:30px;display:flex;justify-content:center;gap:16px;pointer-events:none;transition:opacity 3s}
+.steam i{width:8px;height:24px;border-radius:50%;background:rgba(255,255,255,.5);filter:blur(3px);animation:rise 2.2s ease-out infinite;opacity:0}
+.steam i:nth-child(2){animation-delay:.7s}.steam i:nth-child(3){animation-delay:1.4s}
+@keyframes rise{0%{transform:translateY(12px) scaleX(.6);opacity:0}30%{opacity:1}100%{transform:translateY(-12px) scaleX(1.4);opacity:0}}
+.bread.cooled .steam{opacity:0}
+.tag{position:absolute;left:50%;bottom:-3px;transform:translate(-50%,4px) scale(.8);background:var(--glow);color:#2b1711;font-size:11px;padding:1px 8px;border-radius:99px;opacity:0;transition:.25s;white-space:nowrap;z-index:2}
+.tag.show,.rack:hover .tag{opacity:1;transform:translate(-50%,0)}
+.x{position:absolute;right:6px;top:6px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#f3d6bb;font:700 14px/1 sans-serif;cursor:pointer;z-index:3;opacity:0;transition:opacity .2s}
+.rack:hover .x,.x:focus-visible{opacity:1}
+.x:hover{background:rgba(255,255,255,.28)}
+.dingtxt{position:absolute;right:14px;top:6px;font-family:Jua,sans-serif;font-size:20px;color:#ffe08a;z-index:4;animation:dingpop .9s ease-out forwards;text-shadow:0 0 8px rgba(255,180,60,.9);pointer-events:none}
 @keyframes dingpop{0%{transform:scale(.4);opacity:0}25%{transform:scale(1.2);opacity:1}100%{transform:translateY(-10px);opacity:0}}
-.rack.ding .dough{animation:hop .45s}
-@keyframes hop{40%{transform:translateY(-8px)}}
+.drawer{display:flex;align-items:center;gap:10px;margin:2px 9px 0;padding:8px 10px;border-radius:12px;background:rgba(0,0,0,.12);box-shadow:inset 0 2px 3px rgba(0,0,0,.18)}
+.kn{display:grid;justify-items:center;gap:2px;font-size:10.5px;color:#ffe2cf}
+.knob{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d9d2c6 60%,#a59c8f);box-shadow:0 2px 3px rgba(0,0,0,.35);position:relative;transition:transform .6s cubic-bezier(.3,1.5,.5,1)}
+.knob::after{content:"";position:absolute;left:50%;top:3px;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:var(--enamel-d)}
+.knob.on{transform:rotate(150deg)}
+.vent{flex:1;height:22px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0 3px,transparent 3px 8px);border-radius:4px}
+.lamp{width:9px;height:9px;border-radius:50%;background:#5c1a12;box-shadow:inset 0 1px 2px rgba(0,0,0,.5);transition:.4s}
+.lamp.on{background:#ffb347;box-shadow:0 0 8px 2px rgba(255,170,60,.9)}
 </style>
 <main class="wrap">
 <div class="widget" id="widget">
-  <section class="oven" aria-label="오븐">
+  <section class="oven" id="oven" aria-label="오븐">
     <header class="panel">
       <div class="brand">빵굽는 URL</div>
-      <div class="disp idle" id="disp" aria-live="off">--:--</div>
-      <div class="knobs" aria-hidden="true"><span class="knob" id="k0"></span><span class="knob" id="k1"></span></div>
-      <button class="hb" id="hideBtn" type="button" title="위젯 숨기기" aria-label="위젯 숨기기" hidden>–</button>
+      <div class="disp idle" id="disp">--:--</div>
+      <button class="hb" id="optBtn" type="button" title="굽는 방식" aria-label="굽는 방식 설정" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></button>
+      <button class="hb" id="pinBtn" type="button" title="위치 고정" aria-label="위치 고정" aria-pressed="false" hidden><svg viewBox="0 0 24 24"><path d="M9 3h6l-1 6 4 4H6l4-4z"/><path d="M12 13v8"/></svg></button>
+      <button class="hb" id="hideBtn" type="button" title="트레이로 숨기기" aria-label="트레이로 숨기기" hidden><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
+      <button class="hb" id="quitBtn" type="button" title="종료" aria-label="종료" hidden><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></button>
     </header>
-    <div class="door">
-      <div class="handle"></div>
-      <div class="glass" id="glass">
+    <div class="front">
+      <div class="cavity" id="cavity">
         <div class="el"></div>
-        <div class="rack" id="rack0" role="button" tabindex="0" aria-label="윗칸에 이미지 올리기"><span class="rlabel">윗칸</span><div class="slot"></div></div>
-        <div class="rack" id="rack1" role="button" tabindex="0" aria-label="아랫칸에 이미지 올리기"><span class="rlabel">아랫칸</span><div class="slot"></div></div>
+        <div class="rack" id="rack0" role="button" tabindex="0" data-s="empty" aria-label="윗칸에 이미지 올리기"><span class="rlabel">윗칸</span><div class="slot"></div></div>
+        <div class="rack" id="rack1" role="button" tabindex="0" data-s="empty" aria-label="아랫칸에 이미지 올리기"><span class="rlabel">아랫칸</span><div class="slot"></div></div>
         <div class="el"></div>
       </div>
+      <div class="door" aria-hidden="true"></div>
+    </div>
+    <div class="drawer" aria-hidden="true">
+      <div class="kn"><span class="knob" id="k0"></span>윗칸</div>
+      <div class="kn"><span class="knob" id="k1"></span>아랫칸</div>
+      <div class="vent"></div>
+      <span class="lamp" id="lamp"></span>
     </div>
   </section>
   <input type="file" accept="image/*" id="file0" hidden>
   <input type="file" accept="image/*" id="file1" hidden>
 
 <style>
-.cool{background:var(--card);border-radius:20px;padding:12px 12px 8px;box-shadow:0 12px 24px -14px rgba(60,20,0,.5)}
-.ctitle{font-family:Jua,sans-serif;font-size:16px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
-.ctitle small{font-family:"Gowun Dodum",sans-serif;font-size:12px;opacity:.7}
-.plates{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:6px;padding:26px 2px 4px;background:linear-gradient(var(--wire),var(--wire)) 0 calc(100% - 66px)/100% 3px no-repeat,linear-gradient(var(--wire),var(--wire)) 0 calc(100% - 58px)/100% 3px no-repeat}
-.plate{display:grid;justify-items:center;align-content:end;gap:3px;min-height:178px;position:relative}
-.plabel{position:absolute;top:-22px;left:4px;font-size:11.5px;opacity:.6}
-.none{font-size:12px;opacity:.55;text-align:center;align-self:center;margin:auto 0;padding-bottom:40px}
-.bread{border:0;background:none;padding:0;cursor:pointer;position:relative;border-radius:18px;display:block}
-.loaf{display:block;width:132px;max-width:100%;height:90px;border-radius:48% 48% 20% 20%/64% 64% 18% 18%;padding:6px;background:linear-gradient(170deg,#e39d4e,#b5652a 55%,#8a4519);box-shadow:0 9px 10px -5px rgba(70,25,0,.55),inset 0 2px 0 rgba(255,220,160,.6);position:relative;transition:transform .2s}
-.loaf img{width:100%;height:100%;object-fit:cover;border-radius:46% 46% 18% 18%/62% 62% 16% 16%;display:block}
-.loaf::after{content:"";position:absolute;inset:6px;border-radius:46% 46% 18% 18%/62% 62% 16% 16%;background:repeating-linear-gradient(118deg,transparent 0 24px,rgba(255,228,175,.5) 24px 28px,transparent 28px 32px);-webkit-mask:linear-gradient(#000 0 36%,transparent 50%);mask:linear-gradient(#000 0 36%,transparent 50%)}
-.bread:hover .loaf{transform:translateY(-3px) rotate(-2deg)}
-.bread:focus-visible{outline:3px solid var(--glow);outline-offset:4px}
-.bread.pop{animation:pop .55s cubic-bezier(.3,1.6,.5,1)}
-@keyframes pop{0%{transform:translateY(-46px) scale(.5);opacity:0}100%{transform:none;opacity:1}}
-.bread.squish .loaf{animation:squish .35s}
-@keyframes squish{40%{transform:scale(1.08,.86)}}
-.steam{position:absolute;left:0;right:0;top:-30px;height:34px;display:flex;justify-content:center;gap:16px;pointer-events:none;transition:opacity 3s}
-.steam i{width:8px;height:26px;border-radius:50%;background:light-dark(rgba(140,115,95,.4),rgba(255,255,255,.45));filter:blur(3px);animation:rise 2.2s ease-out infinite;opacity:0}
-.steam i:nth-child(2){animation-delay:.7s}.steam i:nth-child(3){animation-delay:1.4s}
-@keyframes rise{0%{transform:translateY(14px) scaleX(.6);opacity:0}30%{opacity:1}100%{transform:translateY(-14px) scaleX(1.4);opacity:0}}
-.bread.cooled .steam{opacity:0}
-.tag{position:absolute;top:-4px;right:-4px;background:var(--glow);color:#2b1711;font-size:11px;padding:1px 7px;border-radius:99px;opacity:0;transform:scale(.6);transition:.2s}
-.bread.done .tag{opacity:1;transform:none}
-.cap{font-size:11.5px;opacity:.75;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:4px}
-.rm{border:0;background:none;opacity:.55;font-size:12px;cursor:pointer;padding:4px 10px;min-height:30px;border-radius:8px}
-.rm:hover,.rm:focus-visible{opacity:1;background:rgba(0,0,0,.06)}
-</style>
-  <section class="cool" aria-label="식힘망">
-    <div class="ctitle">식힘망 <small>빵을 누르면 URL이 복사돼요</small></div>
-    <div class="plates"><div class="plate" id="plate0"></div><div class="plate" id="plate1"></div></div>
-  </section>
-
-<style>
-.opts{background:var(--card);border-radius:16px;padding:10px 12px;font-size:13px}
-.opts summary{cursor:pointer;font-family:Jua,sans-serif;font-size:14px;list-style:none;display:flex;justify-content:space-between}
-.opts summary::after{content:"＋";opacity:.6}.opts[open] summary::after{content:"－"}
+.opts{background:var(--card);border-radius:16px;padding:12px;font-size:13px;box-shadow:0 10px 20px -12px rgba(60,20,0,.5)}
+.opts h2{font:16px Jua,sans-serif;margin:0}
 .opts label{display:flex;gap:8px;align-items:flex-start;margin-top:8px;cursor:pointer}
 .opts input[type=radio]{margin-top:3px;accent-color:var(--enamel)}
-.opts .key{width:100%;margin-top:6px;padding:8px 10px;border-radius:10px;border:1px solid var(--wire);background:transparent;color:inherit;font:16px/1.2 "Share Tech Mono",monospace}
-.opts .note{font-size:12px;opacity:.7;margin:6px 0 0}
+.opts .key{width:100%;margin-top:8px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font:16px/1.2 "Share Tech Mono",monospace;user-select:text}
+.opts .note{font-size:12px;opacity:.72;margin:6px 0 0}
 .opts a{color:var(--enamel)}
-.pill{display:block;width:100%;margin-top:10px;border:0;border-radius:12px;padding:10px 12px;min-height:40px;background:var(--enamel);color:#fff6e6;font-family:Jua,sans-serif;font-size:14px;cursor:pointer}
-.pill.ghost{background:transparent;color:inherit;border:1px solid var(--wire)}
-.toast{position:fixed;left:50%;bottom:14px;transform:translate(-50%,16px);background:#2b1711;color:#fff3df;padding:9px 14px;border-radius:12px;font-size:13px;opacity:0;transition:.25s;pointer-events:none;width:max-content;max-width:min(320px,92vw);text-align:center;z-index:9;box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
+.toast{position:fixed;left:50%;bottom:12px;transform:translate(-50%,16px);background:#2b1711;color:#fff3df;padding:8px 13px;border-radius:12px;font-size:13px;opacity:0;transition:.25s;pointer-events:none;width:max-content;max-width:min(310px,92vw);text-align:center;z-index:9;box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
+body.w .toast{bottom:auto;top:58px}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-dialog{border:0;border-radius:16px;padding:16px;background:var(--card);color:var(--ink);width:min(320px,92vw)}
-dialog textarea{width:100%;height:110px;font:12px/1.4 "Share Tech Mono",monospace;border-radius:10px;border:1px solid var(--wire);background:transparent;color:inherit;padding:8px}
+dialog{border:0;border-radius:16px;padding:16px;background:var(--card);color:var(--ink);width:min(310px,92vw)}
+dialog textarea{width:100%;height:110px;font:12px/1.4 "Share Tech Mono",monospace;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;padding:8px}
 dialog p{margin:0 0 8px;font-size:13px}
+.pill{display:block;width:100%;margin-top:10px;border:0;border-radius:12px;padding:10px 12px;min-height:40px;background:var(--enamel);color:#fff6e6;font-family:Jua,sans-serif;font-size:14px;cursor:pointer}
 </style>
-  <details class="opts" id="opts">
-    <summary>굽는 방식</summary>
+  <section class="opts" id="opts" hidden>
+    <h2>굽는 방식</h2>
     <label><input type="radio" name="mode" value="data" checked><span><b>데이터 URL</b> — 서버 없이 이미지 자체를 URL에 담아요. 어디서든 되지만 아주 길어요.</span></label>
     <label><input type="radio" name="mode" value="imgbb"><span><b>imgbb 업로드</b> — 짧은 https 링크가 나와요. 이미지가 imgbb에 공개 업로드돼요.</span></label>
     <input class="key" id="key" type="password" placeholder="imgbb API 키" autocomplete="off" spellcheck="false" aria-label="imgbb API 키">
-    <p class="note">키는 <a href="https://api.imgbb.com/" target="_blank" rel="noopener">api.imgbb.com</a>에서 무료로 받을 수 있고, 이 기기에만 저장돼요. 외부 접속이 막힌 환경에선 자동으로 데이터 URL로 구워요.</p>
-    <div id="deskOpts"></div>
-  </details>
-  <div id="install"></div>
+    <p class="note">키는 <a href="https://api.imgbb.com/" target="_blank" rel="noopener">api.imgbb.com</a>에서 무료로 받을 수 있고, 이 컴퓨터에만 저장돼요. 업로드가 안 되면 자동으로 데이터 URL로 구워요.</p>
+    <p class="note" id="deskNote" hidden>빨간 윗부분을 끌어서 옮기고, 핀을 누르면 그 자리에 고정돼요. 작업 표시줄 트레이의 오븐 아이콘에서 보이기/숨기기, 항상 위에 두기, 윈도우 시작 시 실행, 종료를 고를 수 있어요.</p>
+  </section>
 </div>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -167,24 +166,20 @@ dialog p{margin:0 0 8px;font-size:13px}
 const $ = s => document.querySelector(s);
 const BAKE = 3600;
 const NAMES = ['윗칸', '아랫칸'];
-const racks = [0, 1].map(i => { const el = $('#rack' + i); return { i, el, slot: el.querySelector('.slot'), input: $('#file' + i), state: 'empty', left: 0, timer: 0 }; });
-const plates = [0, 1].map(i => ({ el: $('#plate' + i), data: null, coolT: 0 }));
-const glass = $('#glass'), disp = $('#disp'), widget = $('#widget');
-let audio = null, toastT = 0;
+const D = window.ovenDesktop || null;
+const racks = [0, 1].map(i => { const el = $('#rack' + i); return { i, el, slot: el.querySelector('.slot'), input: $('#file' + i), state: 'empty', left: 0, timer: 0, data: null, coolT: 0, job: 0 }; });
+const oven = $('#oven'), cavity = $('#cavity'), disp = $('#disp'), widget = $('#widget');
+let audio = null, toastT = 0, holdOpenUntil = 0, doorT = 0;
 
 const store = {
   get(k, d) { try { const v = localStorage.getItem('oven.' + k); return v == null ? d : v; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('oven.' + k, v); } catch (e) {} }
 };
-
 function toast(msg) {
   const t = $('#toast'); t.textContent = msg; t.classList.add('show');
   clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600);
 }
-function fmtSize(b) { return b < 1024 * 1024 ? Math.max(1, Math.round(b / 1024)) + 'KB' : (b / 1048576).toFixed(1) + 'MB'; }
-
-function emptyRack(r) { r.slot.innerHTML = '<div class="empty">끌어다 놓거나 눌러서<br>반죽(이미지) 올리기</div>'; }
-function emptyPlate(i) { plates[i].el.innerHTML = '<span class="plabel">' + NAMES[i] + '</span><div class="none">아직<br>구운 빵이 없어요</div>'; }
+function fmtSize(b) { return b < 1048576 ? Math.max(1, Math.round(b / 1024)) + 'KB' : (b / 1048576).toFixed(1) + 'MB'; }
 
 function initAudio() {
   try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); if (audio.state === 'suspended') audio.resume(); } catch (e) {}
@@ -210,50 +205,86 @@ function readDataURL(file) {
 async function makeURL(file) {
   const data = await readDataURL(file);
   const mode = store.get('mode', 'data'), key = store.get('key', '').trim();
-  if (mode === 'imgbb' && key) {
-    try {
-      const fd = new FormData();
-      fd.append('key', key);
-      fd.append('image', data.split(',')[1]);
-      fd.append('name', file.name.replace(/\.[^.]+$/, '').slice(0, 60));
-      const r = await fetch('https://api.imgbb.com/1/upload', { method: 'POST', body: fd });
-      const j = await r.json();
-      if (j && j.success && j.data && /^https:\/\//.test(j.data.url)) return { url: j.data.url, kind: 'imgbb' };
-      throw new Error('upload');
-    } catch (e) {
-      return { url: data, kind: 'data', note: 'imgbb 업로드가 안 돼서 데이터 URL로 구웠어요' };
-    }
+  if (mode !== 'imgbb') return { url: data, kind: 'data' };
+  if (!key) return { url: data, kind: 'data', note: 'imgbb 키가 없어서 데이터 URL로 구웠어요' };
+  try {
+    const fd = new FormData();
+    fd.append('key', key);
+    fd.append('image', data.split(',')[1]);
+    fd.append('name', file.name.replace(/\.[^.]+$/, '').slice(0, 60));
+    const r = await fetch('https://api.imgbb.com/1/upload', { method: 'POST', body: fd });
+    const j = await r.json();
+    if (j && j.success && j.data && /^https:\/\//.test(j.data.url)) return { url: j.data.url, kind: 'imgbb' };
+    throw new Error('upload');
+  } catch (e) {
+    return { url: data, kind: 'data', note: 'imgbb 업로드가 안 돼서 데이터 URL로 구웠어요' };
   }
-  if (mode === 'imgbb' && !key) return { url: data, kind: 'data', note: 'imgbb 키가 없어서 데이터 URL로 구웠어요' };
-  return { url: data, kind: 'data' };
+}
+
+function setState(r, s) {
+  r.state = s; r.el.dataset.s = s;
+  r.el.setAttribute('aria-label', s === 'baked' ? NAMES[r.i] + ' 빵 URL 복사' : s === 'baking' ? NAMES[r.i] + ' 굽는 중' : NAMES[r.i] + '에 이미지 올리기');
+}
+function setThumb(r, obj, name) {
+  let t = r.el.querySelector('.thumb');
+  if (!obj) { if (t) t.remove(); return; }
+  if (!t) { t = document.createElement('img'); t.className = 'thumb'; r.el.appendChild(t); }
+  t.src = obj; t.alt = name;
+}
+function emptyRack(r) {
+  setThumb(r, null);
+  if (r.data) URL.revokeObjectURL(r.data.obj);
+  clearTimeout(r.coolT); r.data = null; r.el.removeAttribute('title');
+  r.slot.innerHTML = '<div class="empty">끌어다 놓거나 눌러서<br>반죽(이미지) 올리기</div>';
+  setState(r, 'empty');
 }
 
 function sync() {
-  const any = racks.some(r => r.state === 'baking');
-  glass.classList.toggle('on', any);
-  disp.classList.toggle('idle', !any);
-  const f = r => r.state === 'baking' ? (typeof r.left === 'number' ? String(r.left).padStart(2, '0') : '..') : '--';
+  const baking = racks.some(r => r.state === 'baking');
+  cavity.classList.toggle('on', baking);
+  $('#lamp').classList.toggle('on', baking);
+  disp.classList.toggle('idle', !baking);
+  const f = r => r.state === 'baking' ? (typeof r.left === 'number' ? String(r.left).padStart(2, '0') : '..') : r.state === 'baked' ? 'OK' : '--';
   disp.textContent = f(racks[0]) + ':' + f(racks[1]);
   racks.forEach(r => $('#k' + r.i).classList.toggle('on', r.state === 'baking'));
+  updateDoor();
+}
+function updateDoor() {
+  const baking = racks.some(r => r.state === 'baking');
+  const bread = racks.some(r => r.state === 'baked');
+  const now = Date.now();
+  oven.classList.toggle('open', now < holdOpenUntil || (!baking && bread));
+  clearTimeout(doorT);
+  if (now < holdOpenUntil) doorT = setTimeout(updateDoor, holdOpenUntil - now + 20);
 }
 
 function place(fileList, prefer) {
   const imgs = [...fileList].filter(f => f && f.type && f.type.startsWith('image/'));
   if (!imgs.length) { toast('이미지 파일만 구울 수 있어요'); return; }
   initAudio();
-  const order = prefer == null ? [0, 1] : [prefer, 1 - prefer];
-  const free = order.filter(i => racks[i].state === 'empty');
-  if (!free.length) { toast('두 칸 모두 굽는 중이에요. 잠깐만요!'); return; }
-  imgs.slice(0, free.length).forEach((f, k) => bake(racks[free[k]], f));
-  if (imgs.length > free.length) toast('오븐엔 두 개까지만 들어가요. ' + (imgs.length - free.length) + '개는 남겨뒀어요');
+  let targets;
+  if (prefer != null && racks[prefer].state !== 'baking') {
+    targets = [prefer].concat([1 - prefer].filter(i => racks[i].state === 'empty'));
+  } else {
+    targets = [0, 1].filter(i => racks[i].state === 'empty');
+    if (!targets.length) targets = [0, 1].filter(i => racks[i].state === 'baked');
+  }
+  if (!targets.length) { toast('두 칸 모두 굽는 중이에요. 잠깐만요!'); return; }
+  imgs.slice(0, targets.length).forEach((f, k) => bake(racks[targets[k]], f));
+  if (imgs.length > targets.length) toast('오븐엔 두 개까지만 들어가요. ' + (imgs.length - targets.length) + '개는 남겨뒀어요');
 }
 
 function bake(r, file) {
-  r.state = 'baking'; r.left = Math.ceil(BAKE / 1000);
+  clearInterval(r.timer);
+  if (r.data) URL.revokeObjectURL(r.data.obj);
+  clearTimeout(r.coolT); r.data = null; r.el.removeAttribute('title');
+  const job = ++r.job;
+  setState(r, 'baking'); r.left = Math.ceil(BAKE / 1000);
+  holdOpenUntil = 0;
   const obj = URL.createObjectURL(file);
-  r.slot.innerHTML = '<div class="dough raw" style="--t:' + BAKE + 'ms"><img alt=""></div><div class="bar"><i></i></div>';
-  const d = r.slot.querySelector('.dough'), bar = r.slot.querySelector('.bar i');
-  d.querySelector('img').src = obj;
+  r.slot.innerHTML = '<div class="bun raw" style="--t:' + BAKE + 'ms"><i></i><i></i><i></i></div><div class="bar"><i></i></div>';
+  const d = r.slot.querySelector('.bun'), bar = r.slot.querySelector('.bar i');
+  setThumb(r, obj, file.name);
   void d.offsetWidth;
   requestAnimationFrame(() => d.classList.replace('raw', 'bake'));
   sync();
@@ -261,49 +292,37 @@ function bake(r, file) {
   makeURL(file).then(v => { res = v; }, e => { res = { err: e }; });
   const t0 = performance.now();
   r.timer = setInterval(() => {
+    if (job !== r.job) { clearInterval(r.timer); return; }
     const el = performance.now() - t0;
-    const p = Math.min(el / BAKE, res ? 1 : 0.94);
-    bar.style.width = (p * 100) + '%';
+    bar.style.width = (Math.min(el / BAKE, res ? 1 : 0.94) * 100) + '%';
     r.left = el < BAKE ? Math.ceil((BAKE - el) / 1000) : (res ? 0 : '..');
     sync();
-    if (el >= BAKE && res) { clearInterval(r.timer); finish(r, file, res, obj, d); }
+    if (el >= BAKE && res) { clearInterval(r.timer); finish(r, file, res, obj, job); }
   }, 100);
 }
 
-function finish(r, file, res, obj, d) {
-  if (res.err) { URL.revokeObjectURL(obj); toast('굽다가 탔어요… 다시 올려 주세요'); resetRack(r); return; }
+function finish(r, file, res, obj, job) {
+  if (res.err) { URL.revokeObjectURL(obj); toast('굽다가 탔어요… 다시 올려 주세요'); emptyRack(r); sync(); return; }
   ding();
-  r.el.classList.add('ding');
-  const tx = document.createElement('span'); tx.className = 'dingtxt'; tx.textContent = '띵!'; r.slot.appendChild(tx);
-  setTimeout(() => d.classList.add('out'), 600);
-  setTimeout(() => { r.el.classList.remove('ding'); resetRack(r); serve(r.i, res, file, obj); }, 1050);
-}
-function resetRack(r) { r.state = 'empty'; emptyRack(r); sync(); }
-
-function serve(i, res, file, obj) {
-  const p = plates[i];
-  if (p.data) URL.revokeObjectURL(p.data.obj);
-  clearTimeout(p.coolT);
-  p.data = { url: res.url, kind: res.kind, obj, name: file.name };
-  p.el.innerHTML = '<span class="plabel"></span><button class="bread pop" type="button"><span class="steam"><i></i><i></i><i></i></span><span class="loaf"><img alt=""></span><span class="tag">복사됨</span></button><span class="cap"></span><button class="rm" type="button">치우기</button>';
-  p.el.querySelector('.plabel').textContent = NAMES[i] + ' 빵';
-  const b = p.el.querySelector('.bread'), img = p.el.querySelector('.loaf img');
-  img.src = obj; img.alt = file.name;
-  b.setAttribute('aria-label', NAMES[i] + ' 빵 (' + file.name + ') URL 복사');
-  b.title = res.url.length > 90 ? res.url.slice(0, 90) + '…' : res.url;
-  p.el.querySelector('.cap').textContent = (res.kind === 'imgbb' ? 'imgbb 링크' : '데이터 URL') + ' · ' + fmtSize(file.size);
-  b.addEventListener('click', () => copy(i, b));
-  p.el.querySelector('.rm').addEventListener('click', () => clearPlate(i));
-  p.coolT = setTimeout(() => b.classList.add('cooled'), 20000);
-  toast(res.note || NAMES[i] + ' 빵이 나왔어요! 눌러서 URL을 복사하세요');
-}
-function clearPlate(i) {
-  const p = plates[i];
-  if (p.data) URL.revokeObjectURL(p.data.obj);
-  clearTimeout(p.coolT); p.data = null; emptyPlate(i);
+  const tx = document.createElement('span'); tx.className = 'dingtxt'; tx.textContent = '띵!'; r.el.appendChild(tx);
+  setTimeout(() => tx.remove(), 1000);
+  r.data = { url: res.url, kind: res.kind, obj, name: file.name, size: file.size };
+  r.slot.innerHTML = '<div class="bread"><span class="steam"><i></i><i></i><i></i></span><div class="bun bake"><i></i><i></i><i></i></div><span class="tag">눌러서 URL 복사</span></div><button class="x" type="button" aria-label="빵 치우기" title="치우기">×</button>';
+  setThumb(r, obj, file.name);
+  r.el.title = file.name + ' · ' + (res.kind === 'imgbb' ? 'imgbb 링크' : '데이터 URL') + ' · ' + fmtSize(file.size);
+  r.slot.querySelector('.x').addEventListener('click', e => { e.stopPropagation(); emptyRack(r); sync(); });
+  setState(r, 'baked');
+  holdOpenUntil = Date.now() + 1800;
+  sync();
+  const b = r.slot.querySelector('.bread'), tag = r.slot.querySelector('.tag');
+  setTimeout(() => { if (job === r.job) { b.classList.add('arrive'); tag.classList.add('show'); } }, 380);
+  setTimeout(() => { if (job === r.job) { b.classList.remove('arrive'); tag.classList.remove('show'); } }, 3400);
+  r.coolT = setTimeout(() => b.classList.add('cooled'), 20000);
+  toast(res.note || NAMES[r.i] + ' 빵이 나왔어요! 빵을 누르면 URL이 복사돼요');
 }
 
 async function copyText(t) {
+  if (D) { try { await D.copy(t); return true; } catch (e) {} }
   try { await navigator.clipboard.writeText(t); return true; } catch (e) {}
   try {
     const ta = document.createElement('textarea');
@@ -312,16 +331,16 @@ async function copyText(t) {
     const ok = document.execCommand('copy'); ta.remove(); return ok;
   } catch (e) { return false; }
 }
-async function copy(i, b) {
-  const p = plates[i]; if (!p.data) return;
-  const ok = await copyText(p.data.url);
-  b.classList.remove('squish', 'pop'); void b.offsetWidth; b.classList.add('squish');
+async function copy(r) {
+  if (!r.data) return;
+  const ok = await copyText(r.data.url);
+  const b = r.slot.querySelector('.bread'), tag = r.slot.querySelector('.tag');
+  if (b) { b.classList.remove('squish', 'arrive'); void b.offsetWidth; b.classList.add('squish'); }
   if (ok) {
-    b.classList.add('done');
-    setTimeout(() => b.classList.remove('done'), 1600);
-    toast(NAMES[i] + ' 빵의 URL을 클립보드에 담았어요' + (p.data.kind === 'data' ? ' (' + p.data.url.length.toLocaleString() + '자)' : ''));
+    if (tag) { tag.textContent = '복사됨'; tag.classList.add('show'); setTimeout(() => { tag.classList.remove('show'); tag.textContent = '눌러서 URL 복사'; }, 1500); }
+    toast(NAMES[r.i] + ' 빵의 URL을 복사했어요' + (r.data.kind === 'data' ? ' (' + r.data.url.length.toLocaleString() + '자)' : ''));
   } else {
-    $('#manualText').value = p.data.url;
+    $('#manualText').value = r.data.url;
     try { $('#manual').showModal(); $('#manualText').select(); } catch (e) { toast('복사에 실패했어요'); }
   }
 }
@@ -329,14 +348,18 @@ $('#manualClose').addEventListener('click', () => $('#manual').close());
 
 racks.forEach(r => {
   emptyRack(r);
-  r.el.addEventListener('click', () => { if (r.state === 'empty') r.input.click(); else toast(NAMES[r.i] + '은 지금 굽는 중이에요'); });
-  r.el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); r.el.click(); } });
+  r.el.addEventListener('click', () => {
+    if (r.state === 'empty') r.input.click();
+    else if (r.state === 'baked') copy(r);
+    else toast(NAMES[r.i] + '은 지금 굽는 중이에요');
+  });
+  r.el.addEventListener('keydown', e => { if (e.target === r.el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); r.el.click(); } });
   r.input.addEventListener('change', () => { const fs = [...r.input.files]; r.input.value = ''; if (fs.length) place(fs, r.i); });
   r.el.addEventListener('dragover', e => { e.preventDefault(); e.stopPropagation(); r.el.classList.add('over'); });
   r.el.addEventListener('dragleave', () => r.el.classList.remove('over'));
   r.el.addEventListener('drop', e => { e.preventDefault(); e.stopPropagation(); r.el.classList.remove('over'); place(e.dataTransfer.files, r.i); });
 });
-emptyPlate(0); emptyPlate(1); sync();
+sync();
 window.addEventListener('dragover', e => e.preventDefault());
 window.addEventListener('drop', e => { e.preventDefault(); if (e.dataTransfer && e.dataTransfer.files.length) place(e.dataTransfer.files, null); });
 document.addEventListener('paste', e => {
@@ -345,102 +368,38 @@ document.addEventListener('paste', e => {
   if (fs.length) { e.preventDefault(); place(fs, null); }
 });
 
-const radios = document.querySelectorAll('input[name=mode]'), keyIn = $('#key');
+const optBtn = $('#optBtn'), opts = $('#opts');
+optBtn.addEventListener('click', () => { opts.hidden = !opts.hidden; optBtn.setAttribute('aria-pressed', String(!opts.hidden)); });
 const mode = store.get('mode', 'data');
-radios.forEach(r => { r.checked = r.value === mode; r.addEventListener('change', () => { if (r.checked) store.set('mode', r.value); }); });
+document.querySelectorAll('input[name=mode]').forEach(r => { r.checked = r.value === mode; r.addEventListener('change', () => { if (r.checked) store.set('mode', r.value); }); });
+const keyIn = $('#key');
 keyIn.value = store.get('key', '');
 keyIn.addEventListener('input', () => store.set('key', keyIn.value.trim()));
 
-function drawIcon() {
-  const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
-  const rr = (X, Y, W, H, R) => { x.beginPath(); x.roundRect(X, Y, W, H, R); };
-  const g = x.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, '#e5543f'); g.addColorStop(1, '#9e2519');
-  rr(16, 22, 224, 212, 52); x.fillStyle = g; x.fill();
-  x.fillStyle = '#f1ece4'; [[178, 58], [210, 58]].forEach(([cx, cy]) => { x.beginPath(); x.arc(cx, cy, 13, 0, 7); x.fill(); });
-  x.fillStyle = '#1a0f0b'; rr(40, 44, 110, 28, 8); x.fill();
-  x.fillStyle = '#ff9a3c'; x.font = 'bold 22px monospace'; x.fillText('03:00', 52, 66);
-  rr(36, 88, 184, 124, 22); x.fillStyle = '#e9e3da'; x.fill();
-  const w = x.createRadialGradient(128, 150, 6, 128, 150, 100); w.addColorStop(0, '#ff9a3c'); w.addColorStop(1, '#3a1a10');
-  rr(50, 102, 156, 96, 14); x.fillStyle = w; x.fill();
-  x.beginPath(); x.moveTo(76, 186); x.lineTo(76, 160); x.bezierCurveTo(76, 118, 180, 118, 180, 160); x.lineTo(180, 186); x.closePath();
-  x.fillStyle = '#c47432'; x.fill();
-  x.strokeStyle = '#f6d9a4'; x.lineWidth = 6; x.lineCap = 'round';
-  [[104, 150, 116, 136], [124, 148, 136, 134], [144, 150, 156, 136]].forEach(([a, b, c2, d]) => { x.beginPath(); x.moveTo(a, b); x.lineTo(c2, d); x.stroke(); });
-  return c.toDataURL('image/png');
+if (D) {
+  document.body.classList.add('w');
+  $('#deskNote').hidden = false;
+  const pin = $('#pinBtn'), hide = $('#hideBtn'), quit = $('#quitBtn');
+  pin.hidden = hide.hidden = quit.hidden = false;
+  const setPin = p => {
+    document.body.classList.toggle('pinned', p);
+    pin.setAttribute('aria-pressed', String(p));
+    pin.title = p ? '고정 풀기' : '위치 고정';
+    pin.setAttribute('aria-label', pin.title);
+  };
+  D.getState().then(s => setPin(!!(s && s.pinned))).catch(() => {});
+  if (D.onPinned) D.onPinned(p => setPin(!!p));
+  pin.addEventListener('click', () => {
+    const p = pin.getAttribute('aria-pressed') !== 'true';
+    setPin(p); D.setPinned(p);
+    toast(p ? '이 자리에 고정했어요' : '이제 빨간 윗부분을 끌어서 옮길 수 있어요');
+  });
+  hide.addEventListener('click', () => D.hide());
+  quit.addEventListener('click', () => D.quit());
+  let fitT = 0;
+  const fit = () => { clearTimeout(fitT); fitT = setTimeout(() => D.resize(Math.ceil(widget.offsetWidth) + 12, Math.ceil(widget.offsetHeight) + 12), 40); };
+  const ro = new ResizeObserver(fit); ro.observe(widget); fit();
 }
-function trayIcon() {
-  const c = document.createElement('canvas'); c.width = c.height = 36; const x = c.getContext('2d');
-  x.fillStyle = '#000'; x.beginPath(); x.roundRect(3, 5, 30, 27, 6); x.fill();
-  x.globalCompositeOperation = 'destination-out'; x.beginPath(); x.roundRect(7, 12, 22, 16, 3); x.fill();
-  x.globalCompositeOperation = 'source-over';
-  x.beginPath(); x.moveTo(11, 26); x.lineTo(11, 21); x.bezierCurveTo(11, 14, 25, 14, 25, 21); x.lineTo(25, 26); x.closePath(); x.fill();
-  return c.toDataURL('image/png');
-}
-
-async function desktopSetup() {
-  if (!window.claude || typeof window.claude.use !== 'function') return;
-  let d = null;
-  try { d = await window.claude.use('desktop'); } catch (e) { return; }
-  if (!d) return;
-  if (!d.window) {
-    const box = $('#install');
-    const st = await d.install.state().catch(() => 'unavailable');
-    const open = st === 'installed' && d.install.open;
-    if (st !== 'available' && !open) return;
-    const b = document.createElement('button'); b.className = 'pill'; b.type = 'button';
-    b.textContent = open ? '바탕화면 위젯 열기' : '바탕화면 위젯으로 설치하기';
-    b.addEventListener('click', () => {
-      const p = open ? d.install.open() : d.install.request();
-      p.then(s => { if (s === 'installed' && !open) toast('설치를 시작했어요. 앱 목록에서 열어 보세요'); }).catch(() => toast('설치하지 못했어요'));
-    });
-    box.appendChild(b);
-    return;
-  }
-  d.app.dock.setIcon(drawIcon()).catch(() => {});
-  const ov = await d.permissions.state('overlay').catch(() => 'unavailable');
-  const widgetMode = ov === 'granted';
-  const opts = widgetMode
-    ? { frame: false, transparent: true, alwaysOnTop: true, resizable: false, hasShadow: false, dragHeight: 0 }
-    : { titleBarStyle: 'hiddenInset', dragHeight: 44 };
-  let applied = 'now';
-  try { applied = (await d.window.setOptions(opts)).applied; } catch (e) {}
-  const deskOpts = $('#deskOpts');
-  if (widgetMode && applied === 'now') {
-    document.body.classList.add('w');
-    const hb = $('#hideBtn'); hb.hidden = false;
-    hb.addEventListener('click', () => d.window.hide().catch(() => {}));
-    let fitT = 0;
-    const fit = () => { clearTimeout(fitT); fitT = setTimeout(() => {
-      d.window.place({ pin: 'top_left', width: Math.ceil(widget.offsetWidth) + 12, height: Math.ceil(widget.offsetHeight) + 12 }).catch(() => {});
-    }, 60); };
-    const ro = new ResizeObserver(fit); ro.observe(widget);
-  } else {
-    document.body.classList.add('app');
-    const b = document.createElement('button'); b.className = 'pill'; b.type = 'button';
-    b.textContent = '바탕화면 위에 떠 있는 위젯으로 바꾸기';
-    b.addEventListener('click', async () => {
-      try {
-        const m = await d.permissions.request(['overlay', 'menu-bar']);
-        if (m.overlay === 'granted') location.reload();
-        else if (m.overlay === 'denied') d.permissions.manage().catch(() => {});
-        else toast('이 컴퓨터에선 위젯 모드를 쓸 수 없어요');
-      } catch (e) { toast('권한을 받지 못했어요'); }
-    });
-    deskOpts.appendChild(b);
-    $('#opts').open = true;
-  }
-  const mb = document.createElement('button'); mb.className = 'pill ghost'; mb.type = 'button'; mb.textContent = '위젯 권한 설정';
-  mb.addEventListener('click', () => d.permissions.manage().catch(() => {}));
-  deskOpts.appendChild(mb);
-  const tr = await d.permissions.state('menu-bar').catch(() => 'unavailable');
-  if (tr === 'granted') {
-    d.tray.set({ icon: trayIcon(), toolTip: '이미지를 구워 URL로', menu: [
-      { label: '오븐 보이기', click: () => d.window.show().catch(() => {}) },
-      { label: '오븐 숨기기', click: () => d.window.hide().catch(() => {}) }
-    ] }).catch(() => {});
-  }
-}
-desktopSetup();
 }
 </script>
 </body>
