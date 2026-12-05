@@ -1,35 +1,67 @@
-name: Windows 빌드
+name: Windows 빌드 및 릴리즈
 
-# v로 시작하는 태그(예: v1.0.1)를 올리면 exe를 빌드해서 GitHub 릴리즈에 첨부합니다.
-# Actions 탭에서 직접 실행하면 빌드만 하고 아티팩트로 올립니다.
+# main에 올라온 package.json의 version에 해당하는 릴리즈(v<version>)가 아직 없으면
+# Windows에서 exe를 빌드해 그 릴리즈를 만들고 exe를 첨부합니다.
+# 새 버전을 내려면 package.json의 version만 올려서 main에 푸시하면 됩니다.
+# v로 시작하는 태그를 직접 올리거나 Actions 탭에서 직접 실행해도 됩니다.
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     tags: ['v*']
 
 permissions:
   contents: write
 
+concurrency:
+  group: windows-release
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
+
+      - name: 버전과 릴리즈 여부 확인
+        id: ver
+        run: |
+          V=$(node -p "require('./package.json').version")
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          if gh release view "v$V" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "v$V 릴리즈가 이미 있어요."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "v$V 릴리즈를 새로 만들어요."
+          fi
+
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
       - run: npm ci
+
       - name: exe 빌드
         run: npx electron-builder --win portable --publish never
+
       - uses: actions/upload-artifact@v4
         with:
           name: BreadOvenURL-windows
           path: dist/*.exe
-      - name: 릴리즈에 첨부
-        if: startsWith(github.ref, 'refs/tags/v')
+
+      - name: 릴리즈 만들고 exe 첨부
+        if: steps.ver.outputs.exists == 'false' || startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: v${{ steps.ver.outputs.version }}
+          target_commitish: ${{ github.sha }}
+          name: 빵굽는 URL 오븐 v${{ steps.ver.outputs.version }}
+          body_path: .github/release-notes.md
           files: dist/*.exe
-          name: 빵굽는 URL 오븐 ${{ github.ref_name }}
           fail_on_unmatched_files: true
